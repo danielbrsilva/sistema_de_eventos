@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Inscrição Daniel Eventos</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Início</a>
+        <a href="/eventos">Eventos</a>
+        <a href="/inscricao">Inscrição</a>
+    </nav>
+
+    <main class="container">
+        <h1>Inscrição de Membro</h1>
+        <form method="POST" action="/inscricao">
+            <input type="text" name="nome" placeholder="NOME COMPLETO" required>
+            <input type="email" name="email" placeholder="E-MAIL DE CONTATO" required>
+            <select name="evento_id">
+                <option value="" disabled selected>SELECIONE O EVENTO</option>
+                <option value="1">Workshop de Python</option>
+                <option value="2">Congresso de Tech</option>
+            </select>
+            <button type="submit">CONFIRMAR TRANSMISSÃO</button>
+        </form>
+    </main>
+</body>
+</html>

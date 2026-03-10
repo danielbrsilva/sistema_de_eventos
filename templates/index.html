@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Lista de Eventos de Daniel Eventos</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/eventos">Eventos</a>
+        <a href="/inscricao">Inscrição</a>
+    </nav>
+
+    <main class="container">
+        <h1>Daniel Eventos</h1>
+        <h2>Próximos Eventos:</h2>
+        
+        <ul>
+            {% for evento in eventos %}
+            <li>
+                <a href="/evento/{{ evento.id }}">
+                    <h3>{{ evento.nome }}</h3>
+                    <p>Data: {{ evento.data }}</p>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </main>
+
+    <footer>
+       Daniel Eventos
+    </footer>
+</body>
+</html>

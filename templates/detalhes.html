@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Detalhes do Evento</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Início</a>
+        <a href="/eventos">Eventos</a>
+        <a href="/inscricao">Inscrição</a>
+    </nav>
+
+    <main class="container">
+        {% if evento %}
+            <h1>{{ evento.nome }}</h1>
+            <div style="text-align: left; margin-top: 20px;">
+                <p><strong>DATA DE SINCRONIZAÇÃO:</strong> {{ evento.data }}</p>
+                <p style="margin-top: 20px; color: rgba(255,255,255,0.8);">
+                    {{ evento.desc }}
+                </p>
+                
+                <div style="margin-top: 40px;">
+                    <button onclick="window.location.href='/inscricao'">ACESSAR INSCRIÇÃO</button>
+                </div>
+            </div>
+        {% else %}
+            <h1>ERRO: 404</h1>
+            <p>Evento não localizado na rede.</p>
+            <button onclick="window.location.href='/eventos'">VOLTAR</button>
+        {% endif %}
+    </main>
+
+    <footer>
+        Protocolo de Segurança Ativo | 2026
+    </footer>
+</body>
+</html>
